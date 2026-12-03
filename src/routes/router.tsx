@@ -13,8 +13,14 @@ export const router = createBrowserRouter([
       element: <AppLayout />,
       children: [
         { path: "/dashboard", element: <DashboardPage /> },
-        { path: "/courses", element: <PlaceholderPage /> },
-        { path: "/people", element: <PlaceholderPage /> },
+        {
+          element: <ProtectedRoute allowedRoles={["student", "instructor"]} />,
+          children: [{ path: "/courses", element: <PlaceholderPage /> }],
+        },
+        {
+          element: <ProtectedRoute allowedRoles={["admin"]} />,
+          children: [{ path: "/people", element: <PlaceholderPage /> }],
+        },
       ],
     }],
   },
