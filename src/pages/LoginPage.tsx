@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen, GraduationCap, Sparkles } from "lucide-react";
 import { useAuthStore } from "@/store/authStore";
@@ -16,7 +17,7 @@ export function LoginPage() {
   const signIn = useAuthStore((state) => state.signIn);
   const navigate = useNavigate();
 
-  const submit = (event: React.FormEvent<HTMLFormElement>) => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     signIn({ id: "demo-user", name: name.trim() || "Alex Morgan", email: "demo@vertexon.dev", role });
     navigate("/dashboard", { replace: true });
